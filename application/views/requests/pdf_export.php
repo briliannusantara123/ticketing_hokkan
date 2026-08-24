@@ -6,11 +6,11 @@
   <style>
     @page {
       size: A4 portrait;
-      margin: 10mm;
+      margin: 8mm;
     }
     body {
       font-family: Arial, Helvetica, sans-serif;
-      font-size: 11px;
+      font-size: 10px;
       color: #000;
       line-height: 1.2;
       background-color: #fff;
@@ -33,19 +33,22 @@
     }
     .form-container {
       width: 100%;
-      max-width: 800px;
+      max-width: 194mm;
       margin: 0 auto;
       border: 1px solid #000;
-      padding: 1px;
+      padding: 0;
+      box-sizing: border-box;
     }
     .logo-container {
-      padding: 5px 10px;
+      height: 17mm;
+      padding: 3px 8px;
       display: flex;
       align-items: center;
       gap: 10px;
+      box-sizing: border-box;
     }
     .logo-image {
-      width: 220px;
+      width: 58mm;
       height: auto;
       display: block;
     }
@@ -67,17 +70,17 @@
       background-color: #1d4ed8;
       color: #ffffff;
       text-align: center;
-      padding: 6px 4px;
+      padding: 3px 4px;
       font-weight: bold;
       border-top: 1px solid #000;
       border-bottom: 1px solid #000;
     }
     .header-banner-title {
-      font-size: 13px;
+      font-size: 12px;
       letter-spacing: 0.5px;
     }
     .header-banner-subtitle {
-      font-size: 10px;
+      font-size: 9px;
       font-weight: normal;
       margin-top: 1px;
     }
@@ -85,11 +88,13 @@
     table.grid-table {
       width: 100%;
       border-collapse: collapse;
+      table-layout: fixed;
     }
     table.grid-table td, table.grid-table th {
       border: 1px solid #000;
-      padding: 4px 6px;
+      padding: 3px 5px;
       vertical-align: top;
+      box-sizing: border-box;
     }
     
     .label-cell {
@@ -135,16 +140,29 @@
       color: #fff;
       font-weight: bold;
       font-size: 10px;
-      padding: 4px 6px;
+      padding: 3px 6px;
       border: 1px solid #000;
       border-bottom: none;
       margin-top: 0;
+      text-align: center;
     }
 
     .signature-box {
-      height: 45px;
+      height: 29mm;
       vertical-align: bottom !important;
       text-align: center;
+      overflow: hidden;
+      word-wrap: break-word;
+    }
+
+    .signature-image {
+      display: block;
+      width: 18mm !important;
+      height: 18mm !important;
+      max-width: 18mm !important;
+      max-height: 18mm !important;
+      margin: 0 auto;
+      object-fit: contain;
     }
 
     .footer-note {
@@ -156,7 +174,6 @@
     @media print {
       .no-print { display: none; }
       body { margin: 0; }
-      .form-container { border: none; }
     }
   </style>
 </head>
@@ -233,7 +250,7 @@
 
     <td class="label-cell">
         Request Item
-        <span class="sublabel">(Depan oleh IT/THO)</span>
+        <span class="sublabel">(Filled by IT/THO)</span>
     </td>
 
     <td colspan="5" style="padding: 0;">
@@ -755,29 +772,35 @@
       </tr>
     </table>
 		
-    <!-- Section 2: TESTING PLAN/RESULT CONFIRMATION -->
-    <div class="section-header">TESTING PLAN/RESULT CONFIRMATION (RENCANA PENGUJIAN/KONFIRMASI HASIL)</div>
+    <!-- Section 2: TESTING AND WORKING RESULT -->
+    <div class="section-header">TESTING &amp; WORKING RESULT (HASIL PENGUJIAN &amp; PEKERJAAN)</div>
     <table class="grid-table">
       <thead>
         <tr style="background-color: #f8fafc; text-align: center;">
-          <th width="20%">Execute by <span class="sublabel">(Oleh)</span></th>
-          <th width="20%">Date of Testing <span class="sublabel">(Tgl Pengujian)</span></th>
-          <th width="20%">Test Completion Date <span class="sublabel">(Tgl Selesai)</span></th>
-          <th width="20%">Result <span class="sublabel">(Hasil)</span></th>
-          <th width="20%">Working Type</th>
+          <th width="16%">Executed by <span class="sublabel">(Oleh)</span></th>
+          <th width="14%">Request Date <span class="sublabel">(Tgl Request)</span></th>
+          <th width="14%">Testing Date <span class="sublabel">(Tgl Pengujian)</span></th>
+          <th width="18%">Test / Work Completion Date <span class="sublabel">(Tgl Selesai)</span></th>
+          <th width="10%">Result <span class="sublabel">(Hasil)</span></th>
+          <th width="16%">Resolution &amp; Remarks <span class="sublabel">(Catatan / Penyelesaian)</span></th>
+          <th width="12%">Work Type <span class="sublabel">(Tipe Pengerjaan)</span></th>
         </tr>
       </thead>
       <tbody>
         <tr style="text-align: center;">
-          <td><?= !empty($testing_logs) ? html_escape($testing_logs[0]->tester_name) : '-'; ?></td>
+          <td><?= !empty($testing_logs) ? html_escape($testing_logs[0]->tester_name) : (!empty($work_result) ? html_escape($work_result->worker_name) : '-'); ?></td>
+          <td><?= date('d M Y', strtotime($request->created_at)); ?></td>
           <td><?= !empty($testing_logs) ? date('d M Y', strtotime($testing_logs[0]->test_date)) : '-'; ?></td>
-          <td><?= !empty($testing_logs) ? date('d M Y', strtotime($testing_logs[0]->created_at)) : '-'; ?></td>
+          <td><?= !empty($work_result) && !empty($work_result->completion_date) ? date('d M Y', strtotime($work_result->completion_date)) : (!empty($testing_logs) ? date('d M Y', strtotime($testing_logs[0]->created_at)) : '-'); ?></td>
           <td>
             <?php if (!empty($testing_logs)): ?>
-              <strong><?= strtoupper($testing_logs[0]->test_status); ?></strong>
+              <strong><?= strtoupper(html_escape($testing_logs[0]->test_status)); ?></strong>
             <?php else: ?>
               -
             <?php endif; ?>
+          </td>
+          <td style="text-align: left; font-size: 9px;">
+            <?= !empty($work_result) && !empty($work_result->resolution_details) ? html_escape($work_result->resolution_details) : '-'; ?>
           </td>
           <td style="text-align: left; padding-left: 8px;">
             <?php $working_type = strtolower(trim((string) ($request->working_type ?? ''))); ?>
@@ -792,37 +815,9 @@
       </tbody>
     </table>
 
-    <!-- Section 3: WORKING RESULT -->
-    <div class="section-header">WORKING RESULT (HASIL PENGERJAAN)</div>
+    <!-- Section 3: APPROVAL SIGNATURES TABLE -->
+    <div class="section-header">APPROVAL (PERSETUJUAN)</div>
     <table class="grid-table">
-      <thead>
-        <tr style="background-color: #f8fafc; text-align: center;">
-          <th width="18%">Execute by <span class="sublabel">(Oleh)</span></th>
-          <th width="18%">Request Date <span class="sublabel">(Tgl Request)</span></th>
-          <th width="18%">Date of Completion <span class="sublabel">(Tgl Selesai)</span></th>
-          <th width="18%">Result <span class="sublabel">(Hasil)</span></th>
-          <th width="28%">Resolution & Remarks</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr style="text-align: center;">
-          <td><?= !empty($work_result) ? html_escape($work_result->worker_name) : '-'; ?></td>
-          <td><?= date('d M Y', strtotime($request->created_at)); ?></td>
-          <td><?= !empty($work_result) ? date('d M Y', strtotime($work_result->completion_date)) : '-'; ?></td>
-          <td> <?php if (!empty($testing_logs)): ?>
-              <strong><?= strtoupper($testing_logs[0]->test_status); ?></strong>
-            <?php else: ?>
-              -
-            <?php endif; ?></td>
-          <td style="text-align: left; font-size: 10px;">
-            <?= !empty($work_result) ? html_escape($work_result->resolution_details) : '-'; ?>
-          </td>
-        </tr>
-      </tbody>
-    </table>
-
-    <!-- Section 4: APPROVAL SIGNATURES TABLE -->
-    <table class="grid-table" style="margin-top: 5px;">
       <thead>
         <tr style="background-color: #f8fafc; text-align: center; font-size: 10px;">
           <th width="16%">Requestor <span class="sublabel">(Pemohon)</span></th>
@@ -835,8 +830,8 @@
               </tr>
             </table>
           </th>
-          <th width="18%">Approved <span class="sublabel">By VP Director (CIO)</span></th>
-          <th width="18%">Completed <span class="sublabel">(Departement IT)</span></th>
+          <th width="18%">Approved <span class="sublabel">(By VP Director / CIO)</span></th>
+          <th width="18%">Completed <span class="sublabel">(IT Department)</span></th>
         </tr>
       </thead>
       <tbody>
@@ -848,13 +843,7 @@
 								<img
 										src="<?= base_url('uploads/signatures/' . $request->requestor_signature); ?>"
 										alt="Signature"
-										style="
-												max-width: 250px;
-												max-height: 120px;
-												width: auto;
-												height: auto;
-												object-fit: contain;
-										">
+                    class="signature-image">
 
 						<?php endif; ?>
             <strong style="font-size: 10px;"><?= html_escape($request->requestor_name); ?></strong>
@@ -866,14 +855,7 @@
 								<img
 										src="<?= base_url('uploads/signatures/' . $request->manager_signature); ?>"
 										alt="Manager Signature"
-										style="
-												display: block;
-												max-width: 250px;
-												max-height: 120px;
-												width: auto;
-												height: auto;
-												object-fit: contain;
-										">
+                        class="signature-image">
 
 						<?php endif; ?>
             <strong style="font-size: 10px;"><?= html_escape($request->manager_name); ?></strong>
@@ -885,17 +867,10 @@
 								<img
 										src="<?= base_url('uploads/signatures/' . $request->assigned_signature); ?>"
 										alt="Assigned Signature"
-										style="
-												display: block;
-												max-width: 250px;
-												max-height: 120px;
-												width: auto;
-												height: auto;
-												object-fit: contain;
-										">
+                        class="signature-image">
 
 						<?php endif; ?>
-            <?= html_escape($request->assigned_name ? $request->assigned_name : ($request->vendor_name ? $request->vendor_name : '')); ?>
+						<strong style="font-size: 10px;"><?= html_escape($request->assigned_name); ?></strong>
           </td>
           <!-- IT Verified -->
           <td class="signature-box" width="16%">
@@ -916,14 +891,7 @@
 								<img
 										src="<?= base_url('uploads/signatures/' . $request->vp_signature); ?>"
 										alt="Manager Signature"
-										style="
-												display: block;
-												max-width: 250px;
-												max-height: 120px;
-												width: auto;
-												height: auto;
-												object-fit: contain;
-										">
+                        class="signature-image">
 
 						<?php endif; ?>
             <strong style="font-size: 10px;"><?= html_escape($request->vp_name); ?></strong>
@@ -942,7 +910,7 @@
     <table class="grid-table" style="margin-top: 5px;">
       <tr>
         <td width="20%" class="label-cell">
-          Note/Remarks From IT
+          Notes/Remarks from IT
           <span class="sublabel">(Catatan dari IT)</span>
         </td>
         <td width="80%" style="min-height: 25px;">
@@ -953,7 +921,7 @@
 
   </div>
 
-  <div style="max-width: 800px; margin: 4px auto 0 auto;" class="footer-note">
+  <div style="max-width: 194mm; margin: 4px auto 0 auto;" class="footer-note">
     *: Harus diisi/Must be Filled
   </div>
 

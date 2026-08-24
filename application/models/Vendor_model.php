@@ -5,10 +5,12 @@ class Vendor_model extends CI_Model {
     protected $table = 'vendors';
 
     public function get_all() {
+        $this->db->order_by('id', 'DESC');
         return $this->db->get($this->table)->result();
     }
 
     public function get_active() {
+        $this->db->order_by('id', 'DESC');
         return $this->db->get_where($this->table, array('status' => 'active'))->result();
     }
 

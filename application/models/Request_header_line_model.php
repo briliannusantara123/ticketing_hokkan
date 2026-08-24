@@ -10,7 +10,7 @@ class Request_header_line_model extends CI_Model {
         $this->db->join('request_types', 'request_types.id = request_header_lines.request_type_id', 'left');
         $this->db->join('priorities', 'priorities.id = request_header_lines.priority_id', 'left');
         $this->db->where('request_header_lines.request_header_id', $header_id);
-        $this->db->order_by('request_header_lines.id', 'ASC');
+        $this->db->order_by('request_header_lines.id', 'DESC');
         return $this->db->get()->result();
     }
 

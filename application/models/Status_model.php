@@ -5,6 +5,7 @@ class Status_model extends CI_Model {
     protected $table = 'statuses';
 
     public function get_all() {
+        $this->db->order_by('id', 'DESC');
         return $this->db->get($this->table)->result();
     }
 
@@ -12,6 +13,7 @@ class Status_model extends CI_Model {
 	{
 		return $this->db
 			->where('type', 'header')
+            ->order_by('id', 'DESC')
 			->get($this->table)
 			->result();
 	}
@@ -20,6 +22,7 @@ class Status_model extends CI_Model {
 	{
 		return $this->db
 			->where('type', 'lines')
+            ->order_by('id', 'DESC')
 			->get($this->table)
 			->result();
 	}

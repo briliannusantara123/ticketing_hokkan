@@ -30,7 +30,8 @@
   $(document).ready(function() {
     // Initialize DataTables
     if ($('.datatable').length > 0) {
-      $('.datatable').DataTable({
+      $('.datatable').each(function() {
+        var tableOptions = {
         "responsive": true,
         "autoWidth": false,
         "paging": true,
@@ -40,6 +41,11 @@
           "search": "Search Record:",
           "lengthMenu": "Display _MENU_ entries"
         }
+        };
+
+        tableOptions.order = [];
+
+        $(this).DataTable(tableOptions);
       });
     }
 

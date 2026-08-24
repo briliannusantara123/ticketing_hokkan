@@ -314,23 +314,30 @@
 				</div>
 
             </div>
-			<div class="col-md-6">
+            <?php
+                $current_role_name = strtolower(trim((string) ($user['role_name'] ?? '')));
+                $is_it_staff = $current_role_name === 'it staff'
+                    && (int) ($user['role_id'] ?? 0) !== 3;
+            ?>
+            <?php if ($is_it_staff): ?>
+                <div class="col-md-6">
 
                 <div class="text-muted small font-weight-bold mb-2">
-				<i class="fas fa-sticky-note text-primary mr-1"></i>
-				Working Type<span class="text-danger">*</span>
-				</div>
+                <i class="fas fa-sticky-note text-primary mr-1"></i>
+                Working Type<span class="text-danger">*</span>
+                </div>
 
-				<select
-					name="working_type"
+                <select
+                    name="working_type"
                     id="workingType"
-					class="form-control"
-					required>
-					<option value="" selected disabled>-- Select Working Type --</option>
-					<option value="internal">Internal</option>
-					<option value="vendor">Vendor</option>
-				</select>
+                    class="form-control"
+                    required>
+                    <option value="" disabled <?= empty($request->working_type) ? 'selected' : ''; ?>>-- Select Working Type --</option>
+                    <option value="internal" <?= strtolower((string) $request->working_type) === 'internal' ? 'selected' : ''; ?>>Internal</option>
+                    <option value="vendor" <?= strtolower((string) $request->working_type) === 'vendor' ? 'selected' : ''; ?>>Vendor</option>
+                </select>
             </div>
+            <?php endif; ?>
 			<div class="col-md-6">
 
                 <div class="text-muted small font-weight-bold mb-2">
@@ -852,6 +859,18 @@
 $(document).on('click', '.btn-send-approval', function(e) {
 
     e.preventDefault();
+
+    if ($('#requestLinesBody .new-line').length > 0) {
+        Swal.fire({
+            title: 'Save Lines First',
+            text: 'Please save the new request line before sending this request for approval.',
+            icon: 'warning',
+            confirmButtonColor: '#007bff',
+            confirmButtonText: 'Save Lines'
+        });
+
+        return;
+    }
 
     var workingType = $('select[name="working_type"]').val();
 

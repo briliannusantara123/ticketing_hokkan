@@ -8,6 +8,7 @@ class Request_item_model extends CI_Model {
         $this->db->select('request_items.*, request_types.name as request_type_name');
         $this->db->from($this->table);
         $this->db->join('request_types', 'request_types.id = request_items.request_type_id', 'left');
+        $this->db->order_by('request_items.id', 'DESC');
         return $this->db->get()->result();
     }
 
@@ -20,6 +21,7 @@ class Request_item_model extends CI_Model {
     }
 
     public function get_by_type_id($type_id) {
+        $this->db->order_by('id', 'DESC');
         return $this->db->get_where($this->table, array('request_type_id' => $type_id))->result();
     }
 

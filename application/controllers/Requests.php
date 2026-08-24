@@ -1674,7 +1674,6 @@ class Requests extends MY_Controller {
     public function export_pdf($id)
 {
     $request = $this->Request_model->get_by_id($id);
-	
     if (!$request) {
         show_404();
     }

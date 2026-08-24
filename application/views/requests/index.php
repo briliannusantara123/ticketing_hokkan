@@ -77,7 +77,7 @@
 
   <div class="card-body p-0">
     <div class="table-responsive">
-      <table class="table table-bordered table-hover mb-0 datatable w-100">
+      <table class="table table-bordered table-hover mb-0 datatable requests-table w-100">
         <thead class="thead-light">
           <tr>
             <?php if (in_array($current_user['role_name'], array('Manager','GA','VP'))): ?>

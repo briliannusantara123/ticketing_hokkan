@@ -10,7 +10,7 @@ class Approval_model extends CI_Model {
         $this->db->join('users', 'users.id = request_approvals.approver_id', 'left');
         $this->db->join('roles', 'roles.id = users.role_id', 'left');
         $this->db->where('request_id', $request_id);
-        $this->db->order_by('id', 'ASC');
+        $this->db->order_by('request_approvals.id', 'DESC');
         return $this->db->get()->result();
     }
 

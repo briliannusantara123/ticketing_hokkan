@@ -9,6 +9,7 @@ class Employee_model extends CI_Model {
         $this->db->from($this->table);
         $this->db->join('users', 'users.id = employees.user_id', 'inner');
         $this->db->join('departments', 'departments.id = employees.department_id', 'inner');
+        $this->db->order_by('employees.id', 'DESC');
         return $this->db->get()->result();
     }
 
@@ -18,6 +19,7 @@ class Employee_model extends CI_Model {
         $this->db->join('users', 'users.id = employees.user_id', 'inner');
         $this->db->join('departments', 'departments.id = employees.department_id', 'inner');
         $this->db->where('role_id',2);
+        $this->db->order_by('employees.id', 'DESC');
         return $this->db->get()->result();
     }
 

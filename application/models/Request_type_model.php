@@ -5,6 +5,7 @@ class Request_type_model extends CI_Model {
     protected $table = 'request_types';
 
     public function get_all() {
+        $this->db->order_by('id', 'DESC');
         return $this->db->get($this->table)->result();
     }
 

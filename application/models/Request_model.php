@@ -301,7 +301,7 @@ class Request_model extends CI_Model {
 
 			->where('r.request_header_id', $header_id)
 
-			->order_by('r.id', 'ASC')
+            ->order_by('r.id', 'DESC')
 
 			->get()
 			->result();
@@ -327,9 +327,9 @@ class Request_model extends CI_Model {
 			statuses.code AS status_code,
 			statuses.badge_color AS badge_color,
 
-			assigned.full_name AS assigned_name,
-			e_assigned.nip AS assigned_nik,
-			e_assigned.signature AS assigned_signature,
+            COALESCE(assigned.full_name, assigned_by_employee.full_name) AS assigned_name,
+            COALESCE(e_assigned.nip, e_assigned_by_id.nip) AS assigned_nik,
+            COALESCE(e_assigned.signature, e_assigned_by_id.signature) AS assigned_signature,
 
 			manager.full_name AS manager_name,
 			e_manager.nip AS manager_nik,
@@ -412,6 +412,18 @@ class Request_model extends CI_Model {
 			'e_assigned.user_id = assigned.id',
 			'LEFT'
 		);
+
+        $this->db->join(
+            'employees AS e_assigned_by_id',
+            'e_assigned_by_id.id = request_header.assigned_id',
+            'LEFT'
+        );
+
+        $this->db->join(
+            'users AS assigned_by_employee',
+            'assigned_by_employee.id = e_assigned_by_id.user_id',
+            'LEFT'
+        );
 
 
 		/* =============================================
@@ -517,10 +529,10 @@ class Request_model extends CI_Model {
 				$header_id
 			)
 
-			->order_by(
-				'r.id',
-				'ASC'
-			)
+            ->order_by(
+                'r.id',
+                'DESC'
+            )
 
 			->get()
 			->result();

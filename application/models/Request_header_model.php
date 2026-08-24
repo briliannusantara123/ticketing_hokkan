@@ -142,8 +142,12 @@ class Request_header_model extends CI_Model {
     // =====================================================
 
     $this->db->order_by(
-        'request_header.status_id',
-        'ASC'
+        'request_header.created_at',
+        'DESC'
+    );
+    $this->db->order_by(
+        'request_header.id',
+        'DESC'
     );
 
 
@@ -175,7 +179,7 @@ class Request_header_model extends CI_Model {
 				'left'
 			)
 			->where('requests.request_header_id', $header_id)
-			->order_by('requests.id', 'ASC')
+            ->order_by('requests.id', 'DESC')
 			->get()
 			->result();
 	}

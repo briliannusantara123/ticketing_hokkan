@@ -5,7 +5,7 @@ class Priority_model extends CI_Model {
     protected $table = 'priorities';
 
     public function get_all() {
-        $this->db->order_by('level', 'ASC');
+        $this->db->order_by('id', 'DESC');
         return $this->db->get($this->table)->result();
     }
 

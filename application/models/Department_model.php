@@ -5,6 +5,7 @@ class Department_model extends CI_Model {
     protected $table = 'departments';
 
     public function get_all() {
+        $this->db->order_by('id', 'DESC');
         return $this->db->get($this->table)->result();
     }
 
